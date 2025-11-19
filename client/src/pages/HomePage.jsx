@@ -1,11 +1,7 @@
-// client/src/pages/HomePage.jsx
-
 import React, { useState, useEffect } from 'react';
 import ProductCard from '../components/ProductCard';
 import axios from 'axios'; 
 
-
-// CRÍTICO: Debe apuntar al puerto 3000 (el backend)
 const API_URL = 'http://localhost:3000/api'; 
 
 function HomePage() {
@@ -13,26 +9,23 @@ function HomePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Todo el código para cargar los productos debe estar AQUÍ dentro del useEffect
+  // Dentro del useEffect debe de estar todo el código para cargar los productos
   useEffect(() => {
     async function loadProducts() {
       try {
-        // La URL completa es http://localhost:3000/products
         const response = await axios.get(`${API_URL}/products`); 
         const data = response.data;
-        
-        // --- Lógica de Comprobación de Array ---
+        // Comprobamos el array
         let productArray = [];
-        
         if (Array.isArray(data)) {
-            // Caso 1: El backend devuelve directamente el array: [ {p1}, {p2} ]
+            // Caso 1: El backend devuelve directamente el array
             productArray = data;
         } else if (data && Array.isArray(data.products)) {
-            // Caso 2: El backend envuelve el array: { products: [ {p1}, {p2} ] }
+            // Caso 2: El backend envuelve el array
             productArray = data.products;
         } else {
-            // Caso 3: No es un array (ej: error del backend, o base de datos vacía)
-            console.warn("La API no devolvió un array. Datos recibidos:", data);
+            // Caso 3: No es un array (error del backend, o base de datos vacía)
+            console.warn("La API no devolvio un array. Datos recibidos:", data);
         }
 
         setProducts(productArray);
@@ -41,20 +34,14 @@ function HomePage() {
       } catch (err) {
         // Muestra el error de conexión si el backend está apagado o falla
         console.error("Error al cargar productos:", err);
-        setError("Error al obtener los datos. ¿Está el backend (puerto 3000) corriendo?");
+        setError("Error al obtener los datos de productos. Por favor, intenta más tarde.");
         setLoading(false);
       }
     }
-    
-    // Ejecuta la función de carga cuando el componente se monta
     loadProducts();
     
-  }, []); // El array vacío asegura que se ejecuta solo una vez al inicio
-
-  // -------------------------------------------------------------------
-  // La lógica de renderizado (return) va aquí
-  // -------------------------------------------------------------------
-
+  }, []); // El array vacio asegura que se ejecuta solo una vez al inicio
+  
   if (loading) {
     return <h2>Cargando productos...</h2>;
   }

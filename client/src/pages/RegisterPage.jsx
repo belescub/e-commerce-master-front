@@ -1,10 +1,7 @@
-// client/src/pages/RegisterPage.jsx
-
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
 
-// Define la URL de la API (debe ser la misma que en AuthContext)
 const API_URL = 'http://localhost:3000/api'; 
 
 function RegisterPage() {
@@ -18,12 +15,12 @@ function RegisterPage() {
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
 
-    // Maneja los cambios en los campos del formulario
+    // Controla los cambios en los campos del formulario
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
-    // Maneja el envío del formulario
+    // Controla el envío del formulario
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError(null);
@@ -43,12 +40,12 @@ function RegisterPage() {
                 password: formData.password
             });
             
-            // Si el registro es exitoso:
+            // Registro exitoso, redirige al login
             alert('¡Registro exitoso! Por favor, inicia sesión.');
-            navigate('/login'); // Redirige al usuario a la página de Login
+            navigate('/login'); 
 
         } catch (err) {
-            // Manejo de errores de la API (ej: email ya registrado)
+            // Manejo de errores de registro
             const errorMessage = err.response?.data?.message || 'Error desconocido al registrar.';
             setError(errorMessage);
         } finally {
