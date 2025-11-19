@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import ProductCard from '../components/ProductCard';
-import axios from 'axios'; 
+import axios from 'axios';
+//import '../styles/HomePage.css'; //falta crearste archivo 
 
 const API_URL = 'http://localhost:3000/api'; 
 
@@ -8,6 +8,9 @@ function HomePage() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  //uso de estas funciones mientras de prueba
+  //falta CURRUSEL CON PRODUCTOS DE TEMPORADA
+  //falta VISTA DE PRODUCTOS MAS VENDIDOS/DESTACADOS
 
   // Dentro del useEffect debe de estar todo el código para cargar los productos
   useEffect(() => {
